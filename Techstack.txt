@@ -1,0 +1,128 @@
+TECHNOLOGY STACK - QR CODE GENERATOR
+=====================================
+
+FRONTEND TECHNOLOGIES
+---------------------
+
+1. HTML5
+   - Semantic HTML elements
+   - Form elements (input, select, button)
+   - Meta tags for responsive design
+   - Canvas element (used by QRCodeJS)
+
+2. CSS3
+   - Modern CSS Grid layout for options section
+   - Flexbox for centering and layout
+   - CSS Gradients (linear-gradient)
+   - CSS Transitions and Transforms
+   - Box-shadow and Border-radius for modern UI
+   - Responsive design with media-friendly units
+   - Custom styling for form elements
+
+3. JavaScript (ES6+)
+   - DOM Manipulation
+   - Event Listeners (submit, change)
+   - Arrow Functions
+   - Template Literals
+   - Timeout/Async Operations
+   - Canvas API integration
+   - File Download functionality (Blob/Data URLs)
+
+LIBRARIES & DEPENDENCIES
+-------------------------
+
+1. QRCodeJS v1.0.0
+   - CDN: https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
+   - Purpose: QR code generation
+   - Features used:
+     * Text encoding
+     * Size customization
+     * Color customization (colorDark, colorLight)
+     * Error correction levels
+
+ARCHITECTURE
+------------
+
+- Single Page Application (SPA)
+- Standalone HTML file (no build process)
+- No server-side dependencies
+- Client-side only processing
+- Event-driven architecture
+
+DESIGN PATTERNS
+---------------
+
+- Module Pattern (encapsulated functions)
+- Event Delegation
+- Separation of Concerns (HTML/CSS/JS in organized sections)
+
+BROWSER APIS USED
+-----------------
+
+1. Canvas API
+   - Used by QRCodeJS library
+   - toDataURL() for image export
+
+2. DOM API
+   - querySelector/getElementById
+   - Event listeners
+   - Element manipulation
+
+3. File API
+   - Blob creation
+   - Download trigger via anchor element
+
+UI/UX FEATURES
+--------------
+
+- Color Picker (HTML5 input type="color")
+- Select Dropdowns
+- Form Validation
+- Real-time Updates
+- Smooth Animations
+- Responsive Design
+- Error Handling
+
+DEVELOPMENT APPROACH
+--------------------
+
+- Progressive Enhancement
+- Mobile-First Considerations
+- Cross-browser Compatibility
+- Performance Optimization
+- Clean Code Principles
+
+DEPLOYMENT
+----------
+
+- Static hosting compatible
+- No build process required
+- Can be hosted on:
+  * GitHub Pages
+  * Netlify
+  * Vercel
+  * Any web server
+  * Or run locally
+
+VERSION CONTROL
+---------------
+
+- Compatible with Git
+- Single file makes versioning simple
+
+PERFORMANCE CONSIDERATIONS
+--------------------------
+
+- Minimal external dependencies (only 1 CDN library)
+- Inline CSS/JS for faster initial load
+- Efficient DOM manipulation
+- Lazy QR code generation (on-demand)
+- Optimized event listeners
+
+SECURITY FEATURES
+-----------------
+
+- Client-side only (no data transmission)
+- No external API calls except CDN
+- No data storage
+- Privacy-focused design

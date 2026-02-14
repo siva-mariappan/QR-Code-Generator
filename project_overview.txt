@@ -1,0 +1,190 @@
+PROJECT OVERVIEW: QR CODE GENERATOR
+====================================
+
+PROJECT NAME
+------------
+QR Code Generator - Standalone
+
+PROJECT TYPE
+------------
+Web-based Utility Application / Tool
+
+PROJECT DESCRIPTION
+-------------------
+A standalone, browser-based QR code generator that allows users to create
+customizable QR codes from any text or URL. The application features a modern,
+intuitive interface with real-time updates and download functionality. Built
+as a single HTML file for maximum portability and ease of use.
+
+TARGET AUDIENCE
+---------------
+- Individuals needing quick QR code generation
+- Small businesses for marketing materials
+- Event organizers for ticketing and information sharing
+- Developers for testing purposes
+- Anyone wanting a privacy-focused, offline-capable QR generator
+
+KEY FEATURES
+------------
+1. Instant QR Code Generation
+   - Create QR codes from text or URLs
+   - Real-time generation without page reload
+
+2. Customization Options
+   - Four size presets (128px to 512px)
+   - Full color customization via color picker
+   - Automatic updates when changing color
+
+3. Export Functionality
+   - Download QR codes as PNG images
+   - High-quality output suitable for printing
+
+4. User Experience
+   - Clean, modern interface
+   - Gradient purple theme
+   - Smooth animations and transitions
+   - Responsive design
+   - Error handling with user feedback
+
+5. Privacy & Security
+   - No data sent to servers
+   - All processing happens locally
+   - No tracking or analytics
+   - Works completely offline after initial load
+
+TECHNICAL ARCHITECTURE
+----------------------
+- Architecture: Single Page Application (SPA)
+- File Structure: Standalone HTML file
+- Processing: Client-side only
+- External Dependencies: QRCodeJS library (CDN)
+- Storage: None (stateless)
+
+PROBLEM SOLVED
+--------------
+Many QR code generators require:
+- Account creation
+- Internet connection for processing
+- Subscription fees for customization
+- Upload of data to third-party servers (privacy concerns)
+- Complex software installation
+
+This project solves these issues by providing a free, simple, privacy-focused,
+and fully functional QR code generator that runs entirely in the browser.
+
+USE CASES
+---------
+1. Personal Use
+   - Share WiFi credentials
+   - Share contact information
+   - Create personal website links
+
+2. Business Use
+   - Marketing campaigns
+   - Product packaging
+   - Business cards
+   - Menu cards (restaurants)
+   - Event tickets
+
+3. Education
+   - Classroom resources
+   - Assignment submissions
+   - Digital learning materials
+
+4. Events
+   - Event check-ins
+   - Information booths
+   - Networking
+
+PROJECT BENEFITS
+----------------
+✓ Free and open source
+✓ No installation required
+✓ Works offline (after initial load)
+✓ Privacy-focused (no data collection)
+✓ Easy to use interface
+✓ High-quality output
+✓ Customizable design
+✓ Fast and responsive
+✓ Cross-platform compatible
+✓ No dependencies to maintain
+
+DEVELOPMENT TIMELINE
+--------------------
+Version 1.0: Initial release with core functionality
+- Basic QR code generation
+- Size and color customization
+- Download functionality
+
+Future Enhancements (Potential):
+- Multiple QR code formats (vCard, WiFi, etc.)
+- Logo/image embedding in QR codes
+- Batch generation
+- QR code scanning functionality
+- History/favorites feature
+- More customization options (margins, background)
+
+PROJECT SCOPE
+-------------
+IN SCOPE:
+- QR code generation from text/URL
+- Basic customization (size, color)
+- Download as PNG
+- Single page application
+- Browser-based tool
+
+OUT OF SCOPE:
+- Backend server
+- User accounts
+- Database storage
+- Mobile app versions
+- Advanced analytics
+- QR code tracking
+
+TECHNICAL REQUIREMENTS
+----------------------
+Development:
+- Text editor or IDE
+- Modern web browser for testing
+
+Deployment:
+- Web server (optional)
+- Can run directly from file system
+
+User Requirements:
+- Modern web browser (Chrome, Firefox, Safari, Edge)
+- JavaScript enabled
+- No special permissions required
+
+PROJECT STATUS
+--------------
+Status: Complete and Functional
+Version: 1.0
+Maintenance: Stable, minimal maintenance required
+Updates: Available as needed for bug fixes or enhancements
+
+SUCCESS METRICS
+---------------
+- Ease of use (single-page, simple interface)
+- Speed (instant generation)
+- Privacy (no external data transmission)
+- Accessibility (works without installation)
+- Quality (high error correction level)
+- Portability (single file)
+
+COMPETITIVE ADVANTAGES
+----------------------
+1. Completely free with no limitations
+2. No account or signup required
+3. Privacy-focused (local processing)
+4. Works offline
+5. Modern, beautiful interface
+6. Single file - easy to share and deploy
+7. No ads or tracking
+8. Open source
+
+PROJECT CREATOR
+---------------
+Developer: Siva M
+Purpose: Educational and practical utility tool
+License: Open Source

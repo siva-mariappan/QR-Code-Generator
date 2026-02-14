@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Standalone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="url"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        select,
+        input[type="color"] {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #qrResult {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin-top: 15px;
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #f5576c;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 QR Code Generator</h1>
+        
+        <form id="qrForm">
+            <div class="input-group">
+                <label for="dataInput">Enter Text or URL:</label>
+                <input type="text" id="dataInput" placeholder="https://example.com or any text" required>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <label for="sizeSelect">Size:</label>
+                    <select id="sizeSelect">
+                        <option value="128">Small (128px)</option>
+                        <option value="256" selected>Medium (256px)</option>
+                        <option value="384">Large (384px)</option>
+                        <option value="512">Extra Large (512px)</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label for="colorInput">Color:</label>
+                    <input type="color" id="colorInput" value="#000000">
+                </div>
+            </div>
+
+            <button type="submit">Generate QR Code</button>
+        </form>
+
+        <div class="error" id="error">
+            <p>Please enter some text or URL!</p>
+        </div>
+
+        <div id="qrResult">
+            <div id="qrcode"></div>
+            <button class="download-btn" onclick="downloadQR()">Download QR Code</button>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        let qrCodeInstance = null;
+
+        // Add event listener for color changes
+        document.getElementById('colorInput').addEventListener('change', function() {
+            const result = document.getElementById('qrResult');
+            if (result.style.display !== 'none') {
+                regenerateQRCode();
+            }
+        });
+
+        function regenerateQRCode() {
+            const data = document.getElementById('dataInput').value.trim();
+            const size = parseInt(document.getElementById('sizeSelect').value);
+            const color = document.getElementById('colorInput').value;
+            const qrcodeDiv = document.getElementById('qrcode');
+
+            if (!data) return;
+
+            // Clear previous QR code
+            qrcodeDiv.innerHTML = '';
+
+            // Generate new QR code
+            qrCodeInstance = new QRCode(qrcodeDiv, {
+                text: data,
+                width: size,
+                height: size,
+                colorDark: color,
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        document.getElementById('qrForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const data = document.getElementById('dataInput').value.trim();
+            const error = document.getElementById('error');
+            const result = document.getElementById('qrResult');
+
+            // Hide previous results
+            result.style.display = 'none';
+            error.style.display = 'none';
+
+            if (!data) {
+                error.style.display = 'block';
+                return;
+            }
+
+            // Generate QR code
+            regenerateQRCode();
+            result.style.display = 'block';
+        });
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const url = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = url;
+                link.click();
+            }
+        }
+    </script>
+</body>
+</html>
